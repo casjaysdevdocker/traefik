@@ -19,8 +19,8 @@ dockermgr update traefik
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/traefik/traefik/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/traefik/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/traefik/traefik/latest/rootfs"
+mkdir -p "/srv/$USER/docker/traefik/rootfs"
 git clone "https://github.com/dockermgr/traefik" "$HOME/.local/share/CasjaysDev/dockermgr/traefik"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/traefik/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=traefik
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/traefik/traefik/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/traefik/traefik/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/traefik/traefik/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/traefik/traefik/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
